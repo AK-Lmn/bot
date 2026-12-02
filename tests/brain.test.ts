@@ -208,5 +208,7 @@ test('the home page can be found by search engines: title, description, canonica
   expect(robots).toContain('Sitemap: https://bot.flisk.si/sitemap.xml');
   const sm = await b.handle(new Request('http://bot.test/sitemap.xml'));
   expect(sm.status).toBe(200);
+  expect(sm.headers.get('content-type')).toBe('application/xml');
+  expect(sm.headers.get('cache-control')).toBe('public, max-age=300');
   expect(await sm.text()).toContain('<loc>https://bot.flisk.si/</loc>');
 });
